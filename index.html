@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guidewire Cardiology Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, clinical and exact: a teaching site
+   IDEA the echo machine screen: black spectral Doppler display beside a clean report
+   PICTURE live mitral inflow + tissue Doppler + ECG that morphs through the four filling grades
+   COLOUR white ground, near-black ink, heart red for abnormal, Doppler blue for normal/links
+   TYPE Archivo 800 display + Source Sans 3 text
+   LAYOUT nav, library strip, title, then screen (wide) with readouts beside; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1114);--ink:light-dark(#15171a,#ebe9e6);--mut:light-dark(#5b6068,#a3a8ae);--line:light-dark(#e2e4e7,#2a2e34);--pan:light-dark(#f4f6f8,#181b20);--red:light-dark(#c4122f,#ff6377);--blue:light-dark(#1d55c9,#7ea4ff);--redbg:light-dark(#fde8eb,#3a1820);--bluebg:light-dark(#e7eefc,#18233d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800}h2{font-size:clamp(25px,3vw,32px);font-weight:800}h3{font-size:19px;font-weight:600}
+p{margin:0 0 1em;max-width:68ch}a{color:var(--blue)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15.5px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:700;border-bottom:2px solid var(--ink)}
+.bad{color:var(--red);font-weight:700}.ok{color:var(--blue);font-weight:700}.nw{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--mut);font-weight:600}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:12px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;font:800 21px Archivo,sans-serif;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15.5px}.top nav[hidden]{display:none}.top nav a{color:var(--mut);text-decoration:none}.top nav a:hover,.top nav a:focus-visible{color:var(--ink)}
+</style>
+<header class="top"><div class="wrap">
+<a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 22 C9 22 10 8 16 8 S23 20 28 13" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="13" r="2.4" fill="var(--ink)"/></svg>Guidewire</a>
+<nav aria-label="Sections" id="secNav"><a href="#echo">← Echo</a><a href="#screen">Doppler lab</a><a href="#physiology">Physiology</a><a href="#parameters">Echo parameters</a><a href="#algorithm">Algorithm</a><a href="#cath">Cath lab</a><a href="#selftest">Self-test</a></nav>
+</div></header>
+
+<style>
+.view[hidden]{display:none}
+.menu{min-height:calc(100svh - 160px);display:flex;flex-direction:column;justify-content:center}
+.menu .wrap{width:100%}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--mut);text-decoration:none;font-size:16px;margin-bottom:8px}.back:hover{color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-top:22px}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:170px;padding:22px 24px;border-radius:16px;background:#050708;color:#eef2f4;text-decoration:none;box-shadow:inset 0 0 0 1px #1d252b;transition:transform .15s}
+.tile:hover,.tile:focus-visible{transform:translateY(-3px);outline:3px solid var(--red);outline-offset:2px}
+.tile b{font:800 clamp(30px,4vw,40px)/1.05 Archivo,sans-serif;letter-spacing:-.02em}
+.tile small{color:#9aa7af;font-size:15px}
+.tile svg{width:100%;height:46px}
+</style>
+<section class="view band menu" id="v-home"><div class="wrap">
+<h1>Guidewire</h1>
+<p class="lede">Interventional cardiology, one topic a week.</p>
+<div class="tiles"><a class="tile" href="#echo"><svg viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 L60 40 C70 40 74 6 86 6 S104 40 130 40 L190 40 C196 40 200 22 208 22 S218 40 226 40 L300 40" fill="none" stroke="#e8eef1" stroke-width="2.5"/></svg><b>Echo</b></a></div>
+</div></section>
+
+<section class="view band menu" id="v-echo" hidden><div class="wrap">
+<a class="back" href="#home">← Home</a>
+<h1>Echo</h1>
+<div class="tiles"><a class="tile" href="#diastolic-dysfunction"><svg viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 L40 44 C52 44 56 6 70 6 L130 44 L190 44 C198 44 204 26 214 26 S226 44 234 44 L300 44" fill="none" stroke="#ff6377" stroke-width="2.5"/></svg><b>Diastolic dysfunction</b><small>Between physiology and echocardiography</small></a></div>
+</div></section>
+
+<main class="view" id="v-lecture" hidden>
+
+<style>
+.hero{padding-bottom:16px}.lede{font-size:19px;color:var(--mut);max-width:62ch}
+.meta{font-size:15px;color:var(--mut);margin-bottom:10px}
+.lab{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.screen{background:#050708;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:inset 0 0 0 1px #1d252b}
+.grades{display:flex;flex-wrap:wrap;gap:8px}
+.grades button{font:600 15.5px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #33414b;background:#0c1216;color:#c9d4da;cursor:pointer}
+.grades button[aria-pressed=true]{background:#e9eef1;color:#050708;border-color:#e9eef1}
+.grades button:focus-visible{outline:3px solid #7ea4ff;outline-offset:2px}
+.fig{position:relative;min-height:360px;flex:1}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+#dop text{font:600 13px "Source Sans 3",sans-serif;paint-order:stroke;stroke:#050708;stroke-width:4px}
+.read{border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column}
+.read h3{margin-bottom:4px}.verdict{font:800 22px Archivo,sans-serif;margin:2px 0 10px;letter-spacing:-.01em}
+.rows{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:0 12px;font-size:15.5px}
+.rows div{padding:5px 0;border-bottom:1px solid var(--line)}.rows .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.rows .c{color:var(--mut);font-size:14px}
+.why{margin-top:12px;font-size:15.5px;background:var(--pan);border-radius:10px;padding:12px 14px}
+.note{font-size:14px;color:var(--mut);margin-top:10px}
+@media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}.fig{min-height:320px}}
+</style>
+<section class="band hero" id="screen"><div class="wrap">
+<a class="back" href="#echo">← Echo</a>
+<div class="meta">Echo · Lecture 1 · December 2026</div>
+<h1>Diastolic dysfunction: between physiology and echocardiography</h1>
+<p class="lede">Every diastolic echo number is a pressure gradient or a tissue velocity in disguise. Switch the grade and watch relaxation, stiffness and left atrial pressure reshape the Doppler.</p>
+<div class="lab">
+ <div class="screen">
+  <div class="grades" role="group" aria-label="Filling grade">
+   <button data-g="n" aria-pressed="true">Normal</button><button data-g="g1" aria-pressed="false">Grade 1</button><button data-g="g2" aria-pressed="false">Grade 2</button><button data-g="g3" aria-pressed="false">Grade 3</button>
+  </div>
+  <div class="fig"><svg id="dop" role="img" aria-label="Mitral inflow pulsed Doppler, lateral tissue Doppler and ECG for the selected grade"></svg></div>
+ </div>
+ <aside class="read" aria-live="polite">
+  <h3 id="rName">Normal diastolic function</h3>
+  <div class="verdict" id="rLap">LAP normal</div>
+  <div class="rows" id="rRows"></div>
+  <div class="why" id="rWhy"></div>
+  <div class="note">Illustrative typical values for teaching, not one patient. Red values are past the 2025 ASE cut-offs.</div>
+ </aside>
+</div>
+</div></section>
+
+<style>
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink);margin:18px 0 26px}
+.ph{padding:14px 14px 4px 0;border-right:1px solid var(--line);padding-left:14px}.ph:first-child{padding-left:0}.ph:last-child{border-right:0}
+.ph b{font-family:Archivo,sans-serif;display:block;font-size:17px}.ph .bar{height:8px;border-radius:4px;margin:8px 0 10px}
+.ph p{font-size:15.5px;margin:0 0 6px}.ph .e{color:var(--blue);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+#pv text{font:13px "Source Sans 3",sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.det{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px 28px;margin-top:8px}
+.det div{border-top:1px solid var(--line);padding-top:10px;font-size:15.5px}.det b{display:block}
+@media(max-width:760px){.phases{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ph:nth-child(3){padding-left:0}.ph:nth-child(2){border-right:0}.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="physiology"><div class="wrap">
+<h2>Diastole starts as active, energy-hungry relaxation and ends as passive filling</h2>
+<p>Diastole runs from aortic valve closure to mitral valve closure. Its first part uses energy: SERCA2a pumps calcium back into the sarcoplasmic reticulum, and actin–myosin cross-bridges detach. Its later part is passive: the stiffness of the myocardium, its collagen network and titin decide how much pressure each extra millilitre costs. Ischemia, hypertrophy, ageing, diabetes and tachycardia hit the active part first.</p>
+<div class="phases">
+ <div class="ph"><b>Isovolumic relaxation</b><div class="bar" style="background:var(--red)"></div><p>LV pressure falls with both valves closed. Its speed is the time constant τ (abnormal &gt;48 ms).</p><p class="e">Echo: IVRT, e′ timing</p></div>
+ <div class="ph"><b>Rapid early filling</b><div class="bar" style="background:var(--blue)"></div><p>Elastic recoil sucks blood in. About 70–80% of filling in a healthy young heart.</p><p class="e">Echo: E wave, e′, DT</p></div>
+ <div class="ph"><b>Diastasis</b><div class="bar" style="background:var(--line)"></div><p>LA and LV pressures equalise and flow nearly stops. Shortens as heart rate rises.</p><p class="e">Echo: gap between E and A, L wave</p></div>
+ <div class="ph"><b>Atrial contraction</b><div class="bar" style="background:var(--ink)"></div><p>Adds about 20% normally, much more when early filling fails. Lost in AF.</p><p class="e">Echo: A wave, a′, PV Ar</p></div>
+</div>
+<div class="two">
+ <div>
+  <h3>Stiffness moves the pressure–volume curve up and to the left</h3>
+  <p>The end-diastolic pressure–volume relationship (EDPVR) is curved, so stiffness is not one number: the slope dP/dV rises as volume rises. On a stiff ventricle the same 20 mL of extra volume (a salt meal, IV fluids, contrast) costs about four times as much pressure. This is why HFpEF patients flip into pulmonary oedema, and why their cardiac output falls fast when they are dehydrated or lose atrial contraction.</p>
+  <div class="det">
+   <div><b>Relaxation (active)</b>τ, −dP/dt min, untwisting. Impaired by ischemia, LVH, ageing, asynchrony.</div>
+   <div><b>Compliance (passive)</b>EDPVR slope. Worsened by fibrosis, infiltration, hypertrophy, the pericardium.</div>
+   <div><b>Atrial function</b>Reservoir, conduit and pump. LA strain tracks all three.</div>
+   <div><b>Heart rate</b>Tachycardia removes diastasis first and fuses E and A.</div>
+  </div>
+ </div>
+ <div class="fig" style="min-height:330px"><svg id="pv" role="img" aria-label="End-diastolic pressure-volume curves, normal versus stiff ventricle"></svg></div>
+</div>
+</div></section>
+
+<style>
+.alt{background:var(--pan)}
+</style>
+<section class="band alt" id="parameters"><div class="wrap">
+<h2>Each echo parameter shows one piece of the physiology</h2>
+<p>Read the measurement as the physiology it reflects. Flow velocities (E, A, TR, pulmonary veins) follow <em>pressure gradients</em> and change with loading. Tissue velocities and strain (e′, LA strain) follow the <em>muscle itself</em>. Size (LAVI) records LA pressure over months, a bit like HbA1c for glucose.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Parameter</th><th>What it reflects</th><th>Abnormal (2025 ASE)</th><th>Watch out for</th></tr></thead>
+<tbody id="parBody"></tbody></table></div>
+</div></section>
+
+<section class="band" id="grades"><div class="wrap">
+<h2>As LA pressure rises, the filling pattern moves through three grades</h2>
+<p>Grade 1 is a relaxation problem with normal LA pressure. Grades 2 and 3 mean the LA pressure has risen to keep the ventricle filled. The mitral E wave is "normal" twice along the way, which is why E/A alone never grades diastolic function.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Grade</th><th>Mean LAP</th><th>E/A</th><th>DT</th><th>Average e′</th><th>Average E/e′</th><th>TR velocity</th><th>Mechanism</th></tr></thead>
+<tbody id="grBody"></tbody></table></div>
+</div></section>
+
+<style>
+.flow{display:grid;gap:14px;margin-top:10px}
+.node{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.node b{font-family:Archivo,sans-serif;font-size:17px}
+.node.k{border:2px solid var(--ink)}
+.branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.branches .node{display:flex;flex-direction:column;gap:6px}
+.out{margin-top:auto;padding:8px 10px;border-radius:8px;font-weight:600;font-size:15.5px}
+.out.r{background:var(--redbg);color:var(--red)}.out.b{background:var(--bluebg);color:var(--blue)}
+.arrow{text-align:center;color:var(--mut);font-size:20px;line-height:1}
+.mini{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:34px}
+@media(max-width:760px){.branches,.mini{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="algorithm"><div class="wrap">
+<h2>The 2025 ASE algorithm: three primary variables decide most patients</h2>
+<p>For patients in sinus rhythm, outside the special groups listed below. Simplified from Figure 3 of the 2025 ASE update. Read the original before you use it in reports.</p>
+<div class="flow">
+ <div class="node k"><b>Step 1: measure the three primary variables</b><br>Reduced average e′ (≤6.5 cm/s; or septal ≤6, lateral ≤7) · average E/e′ &gt;14 (septal ≥15, lateral ≥13) · PASP ≥35 mmHg, or peak TR ≥2.8 m/s when RAP can't be estimated</div>
+ <div class="arrow" aria-hidden="true">↓</div>
+ <div class="branches">
+  <div class="node"><b>All three abnormal</b>Elevated mean LAP. Grade by the mitral E/A ratio.<div class="out r">E/A &lt;2 → Grade 2<br>E/A ≥2 → Grade 3</div></div>
+  <div class="node"><b>Reduced e′ only</b>E/e′ and PASP normal.<div class="out b">E/A ≤0.8 → Grade 1, normal LAP</div><div class="out" style="background:var(--pan)">E/A &gt;0.8 → indeterminate, go to step 3</div></div>
+  <div class="node"><b>One or two of three abnormal</b>Indeterminate. Go to step 3.<div class="out" style="background:var(--pan)">Add LA and pulmonary-vein data</div></div>
+ </div>
+ <div class="arrow" aria-hidden="true">↓</div>
+ <div class="node k"><b>Step 3: additional variables</b><br>Any one positive means elevated LAP (then grade by E/A): LA reservoir strain ≤18% · pulmonary vein S/D ≤0.67 · LAVI &gt;34 mL/m² · IVRT ≤70 ms can be used instead. None positive: LAP is likely normal.<br><span style="color:var(--mut);font-size:15px">If the primary variables can't be measured: PR end-diastolic velocity ≥2 m/s (PADP ≥16 mmHg), a prominent L wave, diastolic MR, a large fall in E/A with Valsalva, PV Ar–A duration &gt;30 ms (raised LVEDP).</span></div>
+</div>
+<div class="mini">
+ <div>
+  <h3>Is diastolic function abnormal at all?</h3>
+  <p style="font-size:16px">This is a separate question from LAP. Step 1 is reduced e′. Step 2 looks for remodelling: average E/e′ &gt;14, LARS ≤18%, E/A ≤0.8 or ≥2, LAVI &gt;34 mL/m² (exclude athletes, anaemia, AF and mitral disease). Dysfunction is present with <b>reduced e′ plus ≥1 marker</b>, or <b>normal e′ plus ≥2 markers</b>. LV mass index &gt;95 g/m² (women) or &gt;115 g/m² (men) supports it.</p>
+ </div>
+ <div>
+  <h3>e′ falls with age, so the cut-offs depend on age</h3>
+  <div class="scroll"><table><thead><tr><th>Reduced if (cm/s)</th><th class="nw">20–39 y</th><th class="nw">40–65 y</th><th class="nw">&gt;65 y</th></tr></thead>
+  <tbody><tr><td>Septal e′</td><td>&lt;7</td><td>&lt;6</td><td>&lt;6</td></tr><tr><td>Lateral e′</td><td>&lt;10</td><td>&lt;8</td><td>&lt;7</td></tr><tr><td>Average e′</td><td>&lt;9</td><td>&lt;7</td><td>&lt;6.5</td></tr></tbody></table></div>
+ </div>
+</div>
+</div></section>
+
+<style>
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px 30px}
+.spec div{border-top:2px solid var(--red);padding-top:10px;font-size:16px}.spec b{display:block;font-family:Archivo,sans-serif}
+</style>
+<section class="band" id="special"><div class="wrap">
+<h2>In some patients the algorithm misleads, so set it aside</h2>
+<p>The general algorithm does not apply in AF, heart transplant, non-cardiac pulmonary hypertension, constriction, LVAD, severe primary MR, any mitral stenosis, moderate–severe MAC, or after mitral repair, replacement or TEER. These need their own approach (see the guideline's special-populations section).</p>
+<div class="spec">
+ <div><b>Atrial fibrillation</b>No A wave, so no E/A. Beat-to-beat variation: average several beats and use a dedicated set of variables.</div>
+ <div><b>Constrictive pericarditis</b>The myocardium itself is healthy, so septal e′ is normal or high despite high filling pressures. E/e′ then underestimates LAP (annulus paradoxus), and lateral e′ is lower than septal (annulus reversus). Look for respiratory variation in mitral E.</div>
+ <div><b>Mitral disease and MAC</b>The annulus and the inflow no longer reflect the LV. e′ is restricted by calcium, and E is driven by the valve gradient or the regurgitant volume.</div>
+ <div><b>Pulmonary vascular disease</b>A high TR velocity comes from the lungs, not the LA. Check PADP with PR end-diastolic velocity, and use the other variables.</div>
+</div>
+</div></section>
+
+<style>
+.cath{background:#101317;color:#eceae6}.cath h2,.cath h3{color:#fff}.cath p{color:#d3d6d9}.cath a{color:#9bb8ff}
+.cath table th{border-bottom-color:#eceae6}.cath table td{border-bottom-color:#2c3239}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:760px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band cath" id="cath"><div class="wrap">
+<h2>In the cath lab, LVEDP and PCWP are the gold standard that the echo estimates</h2>
+<div class="cgrid">
+ <div>
+  <p><b>LVEDP is not mean LAP.</b> Mean LAP (≈ mean PCWP) is the pressure averaged across diastole, and it drives pulmonary congestion. LVEDP is the single pressure after the A wave, just before the LV upstroke. In early disease a stiff LV with a strong atrium can push LVEDP up while mean LAP stays normal. On echo this shows as a PV Ar–A duration &gt;30 ms with otherwise normal LAP indices.</p>
+  <p><b>Measure it properly.</b> Read LVEDP at the end of the A wave (around the R wave of the ECG), not at the pre-A nadir. Pre-A LV pressure tracks mean LAP more closely. Record it before contrast and before ventriculography: contrast load, sedation, fasting and the catheter position all change it.</p>
+  <p><b>Use it clinically.</b> A high LVEDP before PCI or TAVI flags a patient at risk of post-procedure congestion. It guides how much contrast and fluid the patient can take. In unexplained dyspnoea with a normal resting study, an exercise right-heart catheter (PCWP ≥25 mmHg) is the definitive HFpEF test.</p>
+ </div>
+ <div>
+  <h3>Invasive thresholds (2025 ASE, Table 1)</h3>
+  <div class="scroll"><table><thead><tr><th>Measure</th><th>Abnormal</th></tr></thead><tbody>
+  <tr><td>τ, time constant of relaxation</td><td class="nw">&gt;48 ms</td></tr>
+  <tr><td>LV chamber stiffness constant</td><td class="nw">&gt;0.015</td></tr>
+  <tr><td>Mean PCWP at rest</td><td class="nw">&gt;15 mmHg</td></tr>
+  <tr><td>LVEDP at rest</td><td class="nw">&gt;16 mmHg</td></tr>
+  <tr><td>Mean PCWP on exercise</td><td class="nw">≥25 mmHg</td></tr>
+  <tr><td>LVEDP on exercise</td><td class="nw">≥23 mmHg</td></tr>
+  <tr><td>PCWP / cardiac output slope</td><td class="nw">&gt;2 mmHg/L/min</td></tr>
+  </tbody></table></div>
+  <h3 style="margin-top:22px">Diastolic stress echo</h3>
+  <p style="font-size:16px">Abnormal: average E/e′ ≥14 (or septal ≥15) <b>and</b> peak TR &gt;3.2 m/s. Normal: E/e′ &lt;10 and TR &lt;2.8 m/s. A high TR with E/e′ &lt;14 does not support HFpEF. Up to half of HFpEF patients have normal filling pressure at rest.</p>
+ </div>
+</div>
+</div></section>
+
+<style>
+.qs{display:grid;gap:10px}
+.qs details{border:1px solid var(--line);border-radius:10px;padding:0 16px;background:var(--bg)}
+.qs summary{cursor:pointer;padding:14px 0;font-weight:600;min-height:44px;list-style-position:outside}
+.qs details p{margin:0 0 14px}
+.pearls{columns:2 22em;column-gap:40px;padding-left:1.1em;margin:0 0 30px}.pearls li{margin-bottom:8px;break-inside:avoid}
+</style>
+<section class="band alt" id="selftest"><div class="wrap">
+<h2>Pearls to keep, then test yourself</h2>
+<ul class="pearls">
+ <li>E is a pressure gradient. e′ is the muscle. Their ratio cancels relaxation and leaves LA pressure.</li>
+ <li>Grade 1 means slow relaxation with <b>normal</b> LAP. Symptoms with grade 1 call for a diastolic stress test.</li>
+ <li>A "normal" E/A with low e′ is pseudonormal until proven otherwise.</li>
+ <li>LAVI shows chronic LAP. E/e′ and TR show LAP today. LA strain falls early in both.</li>
+ <li>A restrictive pattern (E/A ≥2, DT short) means grade 3. If it becomes reversible with treatment, the prognosis improves.</li>
+ <li>Healthy young people can have E/A &gt;2 with high e′. That is strong recoil, not restriction.</li>
+</ul>
+<div class="qs" id="qs"></div>
+</div></section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);font-size:15px;color:var(--mut)}footer .wrap{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}footer ul{margin:0;padding-left:1.1em}
+</style>
+<footer class="band"><div class="wrap">
+ <div style="max-width:52ch"><b style="color:var(--ink);font-family:Archivo,sans-serif;font-size:18px">Guidewire</b><br>Weekly interventional cardiology lectures written to learn by teaching. Educational notes only: check every value against current guidelines before you use it in patient care.</div>
+ <div><b style="color:var(--ink)">Sources</b><ul>
+  <li><a href="https://www.asecho.org/guideline/left-ventricular-diastolic-function/">Nagueh SF et al. ASE update on LV diastolic function and HFpEF, JASE, July 2025</a></li>
+  <li>Nagueh SF et al. ASE/EACVI recommendations, JASE 2016;29:277–314 (superseded)</li>
+ </ul></div>
+</div></footer>
+
+<script>
+{
+const V={home:document.getElementById('v-home'),echo:document.getElementById('v-echo'),lec:document.getElementById('v-lecture')};
+const nav=document.getElementById('secNav');
+const route=()=>{const h=location.hash.slice(1);let k='home';
+ if(h==='echo')k='echo';else if(h&&h!=='home'&&(h==='diastolic-dysfunction'||V.lec.querySelector('#'+CSS.escape(h))))k='lec';
+ const was=!V.lec.hidden;for(const n in V)V[n].hidden=n!==k;nav.hidden=k!=='lec';
+ if(k==='lec'&&h!=='diastolic-dysfunction'){const t=document.getElementById(h);if(t)t.scrollIntoView()}else if(!(k==='lec'&&was))window.scrollTo(0,0)};
+window.addEventListener('hashchange',route);route();
+
+const G={
+ n:{name:'Normal diastolic function',lap:'LAP normal',E:80,A:55,DT:200,IVRT:80,es:10,el:14,ap:9,sp:9,TR:2.3,LAVI:26,LARS:38,
+  why:'Fast relaxation and strong elastic recoil drop LV pressure well below LA pressure. Most filling happens early: tall E, brisk e′, small atrial contribution.'},
+ g1:{name:'Grade 1: impaired relaxation',lap:'LAP normal',E:55,A:85,DT:260,IVRT:110,es:5,el:7,ap:10,sp:8,TR:2.4,LAVI:30,LARS:26,
+  why:'LV pressure falls slowly, so the early LA–LV gradient is small: low E, long IVRT and DT. The atrium compensates with a tall A. Mean LAP is still normal.'},
+ g2:{name:'Grade 2: pseudonormal',lap:'LAP mildly–moderately raised',E:90,A:70,DT:170,IVRT:75,es:5,el:7,ap:7,sp:7,TR:3.0,LAVI:40,LARS:16,
+  why:'LA pressure has risen to push blood into a slowly relaxing LV. E is back to "normal", but e′ is still low, so E/e′ climbs above 14. The LA enlarges and loses strain. Valsalva unmasks the grade 1 pattern.'},
+ g3:{name:'Grade 3: restrictive filling',lap:'LAP markedly raised',E:115,A:40,DT:130,IVRT:55,es:4,el:5.5,ap:4,sp:5,TR:3.3,LAVI:50,LARS:10,
+  why:'Very high LAP opens the mitral valve early (short IVRT) into a stiff LV. Pressures equalise fast, so E is tall and narrow with a short DT. The failing, overloaded atrium adds little: small A and a′.'}
+};
+let cur='n';
+const s=document.getElementById('dop');
+const ea=g=>(g.es+g.el)/2;
+const rowsDef=g=>{const e=ea(g),Ee=g.E/e,EA=g.E/g.A;return[
+ ['E / A',`${g.E} / ${g.A} cm/s`,`E/A ${EA.toFixed(2)}`,EA<=0.8||EA>=2],
+ ['DT',`${g.DT} ms`,'normal ≈160–240',g.DT<160],
+ ['IVRT',`${g.IVRT} ms`,'≤70 suggests ↑LAP',g.IVRT<=70],
+ ['e′ sept / lat',`${g.es} / ${g.el}`,`avg ${e.toFixed(1)} (≤6.5 low)`,e<=6.5],
+ ['Average E/e′',Ee.toFixed(1),'>14 abnormal',Ee>14],
+ ['TR velocity',`${g.TR.toFixed(1)} m/s`,'≥2.8 abnormal',g.TR>=2.8],
+ ['LAVI',`${g.LAVI} mL/m²`,'>34 abnormal',g.LAVI>34],
+ ['LA reservoir strain',`${g.LARS}%`,'≤18 abnormal',g.LARS<=18]]};
+
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const g=G[cur];
+ const L=W<520?34:46,R=12,beat=900,nb=2,T=beat*nb,tx=t=>L+t/T*(W-L-R);
+ const y0=H*0.46,py=v=>y0-v*(y0-26)/140;
+ const yT=H*0.72,tq=H*0.12,ty=v=>yT-v*tq/16;
+ const yE=H*0.93;
+ const t1=350+g.IVRT,tp=90;
+ const vf=t=>{let e=0;if(t>=t1&&t<t1+tp)e=g.E*Math.sin((t-t1)/tp*Math.PI/2);else if(t>=t1+tp)e=Math.max(0,g.E*(1-(t-t1-tp)/g.DT));
+  let a=0;if(t>=760&&t<880)a=g.A*Math.sin((t-760)/120*Math.PI);return Math.max(e,a)};
+ const el=g.el,te=t1-15;
+ const tv=t=>{let v=0;if(t>=70&&t<300)v=g.sp*Math.sin((t-70)/230*Math.PI);
+  if(t>=te&&t<te+150)v=-el*Math.sin((t-te)/150*Math.PI)**1.3;if(t>=770&&t<880)v=-g.ap*Math.sin((t-770)/110*Math.PI);return v};
+ const ecg=t=>{let v=0;if(t<12)v=-0.15*t/12;else if(t<30)v=-0.15+1.15*(t-12)/18;else if(t<48)v=1-1.3*(t-30)/18;else if(t<60)v=-0.3+0.3*(t-48)/12;
+  if(t>=230&&t<360)v+=0.28*Math.sin((t-230)/130*Math.PI);if(t>=700&&t<770)v+=0.13*Math.sin((t-700)/70*Math.PI);return v};
+ let inflow='',tdi='',ek='';
+ for(let b=0;b<nb;b++){let p=`M${tx(b*beat).toFixed(1)} ${y0}`;for(let t=0;t<=beat;t+=4)p+=`L${tx(b*beat+t).toFixed(1)} ${py(vf(t)).toFixed(1)}`;inflow+=p+`L${tx(b*beat+beat).toFixed(1)} ${y0}Z`}
+ for(let t=0;t<=T;t+=4){const u=t%beat;tdi+=(t?'L':'M')+tx(t).toFixed(1)+' '+ty(tv(u)).toFixed(1);ek+=(t?'L':'M')+tx(t).toFixed(1)+' '+(yE-ecg(u)*H*0.055).toFixed(1)}
+ const lab=(x,y,txt,c='#e6edf0',anc='middle')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${c}" text-anchor="${anc}">${txt}</text>`;
+ const pk=t1+tp,dtEnd=pk+g.DT,aPk=820,eT=te+75;
+ let o=`<defs><linearGradient id="sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8fa"/><stop offset="1" stop-color="#5d6a73"/></linearGradient><pattern id="st" width="3" height="10" patternUnits="userSpaceOnUse"><rect width="1" height="10" fill="#050708" opacity=".35"/></pattern></defs>`;
+ [0,50,100].forEach(v=>{o+=`<line x1="${L}" x2="${W-R}" y1="${py(v)}" y2="${py(v)}" stroke="#1c252b" ${v?'stroke-dasharray="2 5"':''}/>`;o+=lab(L-6,py(v)+4,v,'#7d8b94','end')});
+ o+=lab(L-6,18,'cm/s','#7d8b94','end');
+ o+=`<path d="${inflow}" fill="url(#sp)"/><path d="${inflow}" fill="url(#st)"/>`;
+ o+=`<line x1="${tx(pk)}" y1="${py(g.E)}" x2="${tx(Math.min(dtEnd,beat))}" y2="${py(g.E*(1-Math.min(g.DT,beat-pk)/g.DT))}" stroke="#ff6377" stroke-width="2" stroke-dasharray="5 4"/>`;
+ o+=lab(tx(pk),py(g.E)-8,'E')+lab(tx(aPk),py(g.A)-8,'A');
+ o+=lab(tx(pk+Math.min(g.DT,300)/2+40),py(g.E/2)-6,`DT ${g.DT} ms`,'#ff8a99','start');
+ o+=`<line x1="${tx(350)}" x2="${tx(t1)}" y1="${y0+12}" y2="${y0+12}" stroke="#9bb8ff" stroke-width="2"/>`+lab(tx((350+t1)/2),y0+28,'IVRT','#9bb8ff');
+ o+=lab(W-R,y0-6,'Mitral inflow (PW)','#7d8b94','end');
+ o+=`<line x1="${L}" x2="${W-R}" y1="${yT}" y2="${yT}" stroke="#1c252b"/>`+lab(L-6,ty(10)+4,'10','#7d8b94','end')+lab(L-6,ty(-10)+4,'−10','#7d8b94','end');
+ o+=`<path d="${tdi}" fill="none" stroke="#f2c14e" stroke-width="2.2"/>`;
+ o+=lab(tx(185),ty(g.sp)-8,'s′','#f2c14e')+lab(tx(eT),ty(-el)+18,`e′ ${el}`,'#f2c14e')+lab(tx(825),ty(-g.ap)+18,'a′','#f2c14e');
+ o+=lab(W-R,yT-tq-4,'Lateral annulus (TDI)','#7d8b94','end');
+ o+=`<path d="${ek}" fill="none" stroke="#39d98a" stroke-width="1.8"/>`;
+ s.innerHTML=o};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+const render=()=>{const g=G[cur];
+ document.getElementById('rName').textContent=g.name;
+ const v=document.getElementById('rLap');v.textContent=g.lap;v.style.color=cur==='g2'||cur==='g3'?'var(--red)':'var(--blue)';
+ document.getElementById('rRows').innerHTML=rowsDef(g).map(r=>`<div>${r[0]}</div><div class="v ${r[3]?'bad':''}">${r[1]}</div><div class="c">${r[2]}</div>`).join('');
+ document.getElementById('rWhy').textContent=g.why;
+ document.querySelectorAll('.grades button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===cur));
+ draw()};
+document.querySelectorAll('.grades button').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.g;render()}));
+render();
+
+const pv=document.getElementById('pv');
+const drawPV=()=>{const W=pv.clientWidth,H=pv.clientHeight;if(!W||!H)return;
+ const L=42,R=W<520?20:90,Tp=16,B=40,x=v=>L+(v-60)/(170-60)*(W-L-R),y=p=>H-B-p/35*(H-B-Tp);
+ const nrm=v=>2*Math.exp(0.018*(v-60)),stf=v=>2*Math.exp(0.03*(v-60));
+ const path=f=>{let d='';for(let v=60;v<=170;v+=2){const p=f(v);if(p>35)break;d+=(d?'L':'M')+x(v).toFixed(1)+' '+y(p).toFixed(1)}return d};
+ let o='';[0,10,20,30].forEach(p=>{o+=`<line x1="${L}" x2="${W-R}" y1="${y(p)}" y2="${y(p)}" stroke="var(--line)"/><text x="${L-6}" y="${y(p)+4}" text-anchor="end">${p}</text>`});
+ [60,100,140].forEach(v=>{o+=`<text x="${x(v)}" y="${H-B+18}" text-anchor="middle">${v}</text>`});
+ o+=`<text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle">LV volume (mL)</text><text x="${L-6}" y="${Tp-4}" text-anchor="end">mmHg</text>`;
+ o+=`<line x1="${L}" x2="${W-R}" y1="${y(16)}" y2="${y(16)}" stroke="var(--red)" stroke-dasharray="4 4"/><text x="${L+6}" y="${y(16)-6}" style="fill:var(--red)">LVEDP 16</text>`;
+ o+=`<path d="${path(nrm)}" fill="none" stroke="var(--blue)" stroke-width="3"/><path d="${path(stf)}" fill="none" stroke="var(--red)" stroke-width="3"/>`;
+ [[nrm,'var(--blue)'],[stf,'var(--red)']].forEach(([f,c])=>{[120,140].forEach(v=>{o+=`<circle cx="${x(v)}" cy="${y(f(v))}" r="4.5" fill="${c}"/>`})});
+ o+=`<text x="${x(140)+8}" y="${y(stf(140))+4}" style="fill:var(--red)">stiff +${(stf(140)-stf(120)).toFixed(0)} mmHg</text>`;
+ o+=`<text x="${x(140)+8}" y="${y(nrm(140))+18}" style="fill:var(--blue)">normal +${(nrm(140)-nrm(120)).toFixed(1)}</text>`;
+ o+=`<text x="${x(120)}" y="${y(stf(120))-12}" text-anchor="end">same +20 mL</text>`;
+ pv.innerHTML=o};
+const ro2=new ResizeObserver(drawPV);ro2.observe(pv);
+
+const PAR=[
+ ['Mitral E','Early LA→LV gradient: LAP high or relaxation fast raises it','Not alone; part of E/e′ and E/A','Preload, age, heart rate, MR'],
+ ['Mitral A','Atrial pump against LV late-diastolic pressure','E/A ≤0.8 or ≥2 (patterns)','Lost in AF; fused with E at fast rates'],
+ ['DT','How fast LA and LV pressures equalise (operating stiffness)','&lt;160 ms with low e′: restrictive','Long in grade 1; normal range is age-dependent'],
+ ['IVRT','Time from aortic closure to mitral opening','≤70 ms suggests raised LAP','Long when relaxation is slow and LAP normal'],
+ ['e′ (TDI)','Speed of myocardial relaxation; less load-dependent','Average ≤6.5; septal ≤6; lateral ≤7 (age tables)','Regional WMA, MAC, prosthetic rings, constriction'],
+ ['E/e′','Gradient corrected for relaxation, so it tracks mean LAP','Average &gt;14; septal ≥15; lateral ≥13','Grey zone 8–14; unreliable in constriction, MAC, MR'],
+ ['TR velocity / PASP','LAP passed back to the pulmonary circulation','TR ≥2.8 m/s; PASP ≥35 mmHg','Lung or vascular PH; poor TR envelope'],
+ ['LAVI','LA pressure over months','&gt;34 mL/m²','Athletes, anaemia, AF, mitral disease'],
+ ['LA reservoir strain','LA compliance; falls early as LAP rises','≤18%','Vendor differences; needs a good LA view'],
+ ['PV S/D, Ar–A','Systolic vs diastolic venous filling; Ar duration for LVEDP','S/D ≤0.67; Ar–A &gt;30 ms','S/D is normally &lt;1 in the young; AF']];
+document.getElementById('parBody').innerHTML=PAR.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+
+const GR=[
+ ['Normal','Normal','≈0.9–2','≈160–240 ms','Normal for age','≤14','&lt;2.8 m/s','Fast relaxation, compliant LV'],
+ ['Grade 1','<span class="ok">Normal</span>','≤0.8','Long','<span class="bad">Low</span>','≤14','&lt;2.8 m/s','Slow relaxation; atrium compensates'],
+ ['Grade 2','<span class="bad">Raised</span>','&gt;0.8 to &lt;2','Normal–short','<span class="bad">Low</span>','<span class="bad">&gt;14</span>','<span class="bad">≥2.8 m/s</span>','LAP rises to keep filling; pseudonormal E'],
+ ['Grade 3','<span class="bad">Markedly raised</span>','<span class="bad">≥2</span>','<span class="bad">&lt;160 ms</span>','<span class="bad">Low</span>','<span class="bad">&gt;14</span>','<span class="bad">≥2.8 m/s</span>','Stiff LV, high LAP, failing atrium']];
+document.getElementById('grBody').innerHTML=GR.map(r=>`<tr>${r.map((c,i)=>`<td${i===0?' style="font-weight:700"':''}>${c}</td>`).join('')}</tr>`).join('');
+
+const Q=[
+ ['A 62-year-old with dyspnoea: E/A 1.2, average e′ 5 cm/s, average E/e′ 17, TR 3.0 m/s. Grade?','Grade 2. All three primary variables are abnormal, so LAP is raised, and E/A is below 2. The "normal" E/A is pseudonormal.'],
+ ['E/A 0.7, average e′ 6 cm/s, E/e′ 9, TR 2.4 m/s, LAVI 28. What is the LAP?','Normal. Reduced e′ with normal E/e′ and TR, and E/A ≤0.8, gives grade 1 dysfunction with normal LAP. If the patient is symptomatic, consider a diastolic stress echo.'],
+ ['Why does E/e′ underestimate filling pressure in constrictive pericarditis?','The myocardium is healthy, and the pericardium limits lateral expansion, so longitudinal motion is exaggerated. Septal e′ stays normal or high and E/e′ looks reassuring despite high pressures (annulus paradoxus).'],
+ ['At cath: LVEDP 22 mmHg, mean PCWP 12 mmHg. What does that mean, and what echo sign matches?','A stiff LV with a vigorous atrium: the A wave raises end-diastolic pressure while mean LAP is still normal. Echo correlate: pulmonary vein Ar–A duration >30 ms (or Ar >35 cm/s).'],
+ ['Why is e′ more useful than E for judging relaxation?','E depends on the LA–LV gradient, so it rises with preload. e′ reflects myocardial relaxation and is much less sensitive to load once relaxation is impaired. That is why E/e′ can separate "high pressure" from "fast relaxation".'],
+ ['A healthy 24-year-old athlete has E/A 2.3 and DT 150 ms. Grade 3?','No. Check e′ first: it will be high (e.g. lateral >13 cm/s), with normal LA strain and normal TR. Strong elastic recoil produces the tall E. Restriction needs low e′ and raised LAP.']];
+document.getElementById('qs').innerHTML=Q.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+}
+</script>
+</body>
+</html>
